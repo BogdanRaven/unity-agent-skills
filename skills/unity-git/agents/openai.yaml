@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Git"
+  short_description: "Safe Git workflows for Unity and .NET"
+  default_prompt: "Use $unity-git to inspect this repository and safely carry out the requested Git workflow."
