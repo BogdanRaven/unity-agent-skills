@@ -18,6 +18,13 @@ It gives agents practical guardrails that ordinary Git prompting often misses:
 
 The result is intentionally more conservative than a command cheat sheet: it helps an agent decide not only how to run Git, but what it is authorized to change, what it must distrust, and what was actually verified.
 
+## Example prompts
+
+- “Commit only these Unity UI files.”
+- “Review PR #42 without changing anything.”
+- “Push the current branch only.”
+- “Fix finding #2 but do not commit.”
+
 ## Included skill
 
 ### `unity-git`
