@@ -2,6 +2,22 @@
 
 Portable Agent Skills for safe Unity-aware development workflows.
 
+## Why use this instead of a basic Git skill?
+
+Basic Git skills usually cover the happy path: stage files, commit, push, and open a pull request. `unity-git` is designed for real repositories where the worktree may already be dirty, repository content may be untrusted, and one broad command can affect unrelated work.
+
+It gives agents practical guardrails that ordinary Git prompting often misses:
+
+- **Precise authorization:** commit, push, publication, review, and review fixes remain separate operations.
+- **Scoped changes:** selected files and hunks are handled without sweeping unrelated user work into a commit.
+- **Safer Git execution:** hooks, filters, external diff tools, remote helpers, prompt injection, unsafe arguments, and symlink escapes are checked before they can cause unintended effects.
+- **Single-ref pushes:** every push names the exact local and remote branch instead of relying on broad or ambiguous defaults.
+- **Unity-aware review:** assets and `.meta` files, GUIDs, serialized YAML, packages, Editor-version changes, Git LFS, and runtime validation gaps receive dedicated handling.
+- **Provider consistency:** GitHub, GitLab, Gitea, and Forgejo-compatible workflows resolve the exact host, repository, source, and target.
+- **Truthful validation:** static inspection, compilation, tests, Unity Editor execution, and manual verification are reported separately.
+
+The result is intentionally more conservative than a command cheat sheet: it helps an agent decide not only how to run Git, but what it is authorized to change, what it must distrust, and what was actually verified.
+
 ## Included skill
 
 ### `unity-git`
