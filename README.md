@@ -15,6 +15,7 @@ It gives agents practical guardrails that ordinary Git prompting often misses:
 - **Unity-aware review:** assets and `.meta` files, GUIDs, serialized YAML, packages, Editor-version changes, Git LFS, and runtime validation gaps receive dedicated handling.
 - **Provider consistency:** GitHub, GitLab, Gitea, and Forgejo-compatible workflows resolve the exact host, repository, source, and target.
 - **Truthful validation:** static inspection, compilation, tests, Unity Editor execution, and manual verification are reported separately.
+- **Defense in depth:** narrow read-only bootstrap pre-approvals and optional harness guardrails reduce accidental broad Git execution without pretending metadata is a sandbox.
 
 The result is intentionally more conservative than a command cheat sheet: it helps an agent decide not only how to run Git, but what it is authorized to change, what it must distrust, and what was actually verified.
 
@@ -62,21 +63,29 @@ python /path/to/skill-creator/scripts/quick_validate.py skills/unity-git
 
 The tests create only disposable local Git repositories. They do not contact provider APIs or real remotes.
 
+## Optional harness guardrails
+
+The skill deliberately does not use broad `Bash(git:*)` permission. Its experimental `allowed-tools` metadata pre-approves only exact read-only bootstrap commands.
+
+Optional configurations for Claude Code, Codex, and Kilo Code live in [`integrations/`](integrations/README.md). Claude Code and Codex can use the shared `PreToolUse` guard; Kilo Code uses ordered permission rules because tool-interception hooks would require a plugin, which this repository does not create.
+
 ## Structure
 
 ```text
 skills/unity-git/
 ├── SKILL.md
 ├── agents/openai.yaml
-└── references/
-    ├── branches-push-prs.md
-    ├── checks.md
-    ├── commits.md
-    ├── security.md
-    └── unity-review.md
+├── references/
+│   ├── branches-push-prs.md
+│   ├── checks.md
+│   ├── commits.md
+│   ├── security.md
+│   └── unity-review.md
+└── scripts/
+    └── git_command_guard.py
 ```
 
-Repository documentation, tests, and licensing intentionally live outside the portable skill folder.
+Repository documentation, tests, licensing, and optional harness configuration intentionally live outside the portable skill folder.
 
 ## License
 

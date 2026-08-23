@@ -18,12 +18,18 @@ assert_absent() {
 test -f "$skill/SKILL.md" || fail "SKILL.md missing"
 test -f "$skill/references/security.md" || fail "security reference missing"
 test -f "$skill/agents/openai.yaml" || fail "agent metadata missing"
+test -f "$skill/scripts/git_command_guard.py" || fail "optional Git command guard missing"
 [ -z "$(find "$skill" -type l -print)" ] || fail "portable skill contains symlinks"
 
 grep -q 'refs/heads/<local>:refs/heads/<remote>' "$skill/references/security.md" || fail "explicit refspec rule missing"
 grep -q -- '--no-ext-diff --no-textconv' "$skill/references/security.md" || fail "safe diff rule missing"
 grep -q 'Gitea/Forgejo' "$skill/references/unity-review.md" || fail "Gitea/Forgejo review support missing"
 grep -q 'prompt injection' "$skill/references/security.md" || fail "prompt injection rule missing"
+grep -q '^allowed-tools:' "$skill/SKILL.md" || fail "narrow allowed-tools metadata missing"
+frontmatter=$(sed -n '2,/^---$/p' "$skill/SKILL.md")
+if printf '%s\n' "$frontmatter" | grep -Eq 'Bash\(git:\*\)|Bash\(git \*\)'; then
+  fail "broad Git pre-approval is forbidden"
+fi
 
 repo="$tmp/repo"
 remote="$tmp/remote.git"
@@ -87,4 +93,5 @@ mkdir -p "$repo"
 )
 
 assert_absent "$marker"
+"${PYTHON:-python3}" "$root/tests/test-hook-guard.py"
 printf '%s\n' 'PASS: offline security contract tests'

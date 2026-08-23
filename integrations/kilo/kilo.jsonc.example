@@ -1,0 +1,25 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "permission": {
+    "external_directory": "ask",
+    "bash": {
+      "*": "ask",
+      "git --version": "allow",
+      "git --no-pager -c core.fsmonitor=false rev-parse --show-toplevel": "allow",
+      "git --no-pager -c core.fsmonitor=false rev-parse --absolute-git-dir": "allow",
+      "git --no-pager -c core.fsmonitor=false rev-parse --git-common-dir": "allow",
+      "git --no-pager -c core.fsmonitor=false -c submodule.recurse=false status --porcelain=v2 --branch -z": "allow",
+      "git clean *": "deny",
+      "git reset *": "deny",
+      "git rebase *": "deny",
+      "git merge *": "deny",
+      "git pull *": "deny",
+      "git push --force*": "deny",
+      "git push -f *": "deny",
+      "git commit --amend*": "deny",
+      "git commit --no-verify*": "deny",
+      "git push --no-verify*": "deny",
+      "git -c core.hooksPath=*": "deny"
+    }
+  }
+}

@@ -1,11 +1,19 @@
 ---
 name: unity-git
 description: Safe Git workflow assistant for Unity projects, ordinary .NET repositories, and generic repositories. Use for natural requests to inspect status, create a branch, commit selected changes, push the current branch, publish or draft a GitHub, GitLab, Gitea, or Forgejo change request, review a branch, PR, or MR, fix selected review findings, or run relevant checks; also recognize status/st, branch/b, commit/c, push/p, publish/pr, draft-pr/dpr, review/rv, fix-review/fix, and checks/ck.
+allowed-tools: >-
+  Bash(git --version)
+  Bash(git --no-pager -c core.fsmonitor=false rev-parse --show-toplevel)
+  Bash(git --no-pager -c core.fsmonitor=false rev-parse --absolute-git-dir)
+  Bash(git --no-pager -c core.fsmonitor=false rev-parse --git-common-dir)
+  Bash(git --no-pager -c core.fsmonitor=false -c submodule.recurse=false status --porcelain=v2 --branch -z)
 ---
 
 # Unity Git
 
 Use standard, non-interactive Git and optional authenticated provider clients. Treat natural-language intent as authoritative; aliases are only shortcuts.
+
+Treat `allowed-tools` as narrow bootstrap pre-approval only, never as a restriction or security boundary. Do not broaden it to `Bash(git:*)` or another wildcard. The optional `scripts/git_command_guard.py` is for harness `PreToolUse` configuration; never run it as a repository check or substitute it for the procedures below.
 
 ## Select the operation
 
